@@ -7,6 +7,7 @@ import {
   SPOTIFY_CLIENT_ID_COOKIE,
   SPOTIFY_SECRET_COOKIE,
   SPOTIFY_TOKEN_COOKIE,
+  SPOTIFY_BASE_PATH,
   SPOTIFY_REDIRECT_URI,
 } from "@/lib/cookies";
 
@@ -34,7 +35,7 @@ export default function Callback() {
         if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
         const { access_token, expires_in } = await res.json();
         setCookie(SPOTIFY_TOKEN_COOKIE, access_token, expires_in / 86400);
-        window.location.replace("/");
+        window.location.replace(`${SPOTIFY_BASE_PATH}/`);
       })
       .catch((e) => setMessage(`Token request failed: ${e.message}`));
   }, []);
