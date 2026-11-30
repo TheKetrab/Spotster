@@ -177,7 +177,7 @@ export function SpotsterApp() {
 
   return (
     <div className="mx-auto flex h-screen max-w-md flex-col gap-4 p-4">
-      <div className="fixed top-4 left-4 z-40 flex flex-col gap-2">
+      <div className="fixed top-4 left-4 z-40 flex flex-row gap-2 sm:flex-col">
         <Dialog>
           <DialogTrigger render={<Button variant="outline" size="icon" />}>
             <Settings />
@@ -248,7 +248,7 @@ export function SpotsterApp() {
           </DialogContent>
         </Dialog>
       </div>
-      <div className="fixed top-4 right-4 z-40 text-right text-sm opacity-40">
+      <div className="fixed top-16 right-4 z-40 text-right text-xs opacity-40 sm:top-4 sm:text-sm">
         <p>Preset: {presetName}</p>
         <p>Total tracks count in selected playlists: {allTracks.length}</p>
         <p>Done tracks count: {doneTrackIds.length}</p>
